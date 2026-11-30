@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SchemeSetu – AI-Driven Scheme Matching for Marginalized Entrepreneurs</title>
+  <meta name="description" content="Answer a few questions and discover Government of India schemes, loans, subsidies and support programmes that match your entrepreneur profile.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231a2e6c'/%3E%3Cpath d='M12 40h40M18 40V26l14-10 14 10v14' fill='none' stroke='%23ff9933' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='32' cy='30' r='4' fill='%23138808'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip-link" href="#finder">Skip to the scheme finder</a>
+
+  <div class="tricolor" aria-hidden="true"><span></span><span></span><span></span></div>
+  <div class="notice-bar">
+    Independent informational tool &middot; <strong>not an official Government of India website</strong> &middot; scheme details compiled from official portals
+  </div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#top" aria-label="SchemeSetu home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 64 64" width="38" height="38"><rect width="64" height="64" rx="14" fill="#1a2e6c"/><path d="M12 40h40M18 40V26l14-10 14 10v14" fill="none" stroke="#ff9933" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="32" cy="30" r="4" fill="#138808"/></svg>
+        </span>
+        <span class="brand-text"><strong>SchemeSetu</strong><small>Scheme matching for entrepreneurs</small></span>
+      </a>
+      <nav class="main-nav" aria-label="Primary">
+        <a href="#how">How it works</a>
+        <a href="#finder">Find schemes</a>
+        <a href="#sources">Official sources</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- HERO -->
+    <section class="hero">
+      <div class="container hero-inner">
+        <div class="hero-copy">
+          <p class="eyebrow">AI-driven &middot; Free &middot; Private</p>
+          <h1>AI-Driven Scheme Matching for <span class="accent">Marginalized Entrepreneurs</span></h1>
+          <p class="lead">Tell us about yourself and your business. We match you with Government of India loans, subsidies, credit guarantees and support programmes you may qualify for &mdash; and explain <em>why</em>.</p>
+          <div class="hero-cta">
+            <a class="btn btn-saffron btn-lg" href="#finder">Find my schemes</a>
+            <a class="btn btn-outline-light btn-lg" href="#how">How it works</a>
+          </div>
+        </div>
+        <aside class="hero-card" aria-label="At a glance">
+          <h2>At a glance</h2>
+          <ul>
+            <li><span class="num" id="statSchemes">20</span><span>central schemes &amp; programmes covered</span></li>
+            <li><span class="num">8</span><span>groups: SC, ST, OBC, women, minorities, PwD, transgender, special regions</span></li>
+            <li><span class="num">0</span><span>data sent anywhere &mdash; everything runs in your browser</span></li>
+          </ul>
+        </aside>
+      </div>
+    </section>
+
+    <!-- HOW IT WORKS -->
+    <section id="how" class="section how">
+      <div class="container">
+        <h2 class="section-title">How it works</h2>
+        <p class="section-sub">Three quick steps &mdash; no sign-up, no documents needed to get started.</p>
+        <ol class="steps">
+          <li>
+            <span class="step-no">1</span>
+            <h3>Share your profile</h3>
+            <p>Age, community, business stage, sector, location and the funding you need. Takes about two minutes.</p>
+          </li>
+          <li>
+            <span class="step-no">2</span>
+            <h3>We score every scheme</h3>
+            <p>Each scheme's published eligibility rules are checked against your profile and given a match score with clear reasons.</p>
+          </li>
+          <li>
+            <span class="step-no">3</span>
+            <h3>Act with confidence</h3>
+            <p>Get benefits, cautions, a document checklist, next steps and a direct link to the official portal to apply.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- FINDER FORM -->
+    <section id="finder" class="section finder">
+      <div class="container">
+        <h2 class="section-title">Find schemes that fit you</h2>
+        <p class="section-sub">Fields marked <span class="req">*</span> are required. Your answers never leave this page.</p>
+
+        <form id="profileForm" class="form-card" novalidate>
+          <fieldset class="form-section">
+            <legend><span class="legend-no">1</span> About you</legend>
+            <div class="grid">
+              <div class="field">
+                <label for="age">Age <span class="req">*</span></label>
+                <input type="number" id="age" name="age" min="18" max="80" inputmode="numeric" placeholder="e.g. 32" required>
+                <p class="error" id="err-age" hidden>Enter an age between 18 and 80.</p>
+              </div>
+              <div class="field">
+                <label for="gender">Gender <span class="req">*</span></label>
+                <select id="gender" name="gender" required>
+                  <option value="">Select…</option>
+                  <option value="f">Woman</option>
+                  <option value="m">Man</option>
+                  <option value="t">Transgender / other</option>
+                </select>
+                <p class="error" id="err-gender" hidden>Please select an option.</p>
+              </div>
+              <div class="field">
+                <label for="category">Social category <span class="req">*</span></label>
+                <select id="category" name="category" required>
+                  <option value="">Select…</option>
+                  <option value="general">General / EWS</option>
+                  <option value="sc">Scheduled Caste (SC)</option>
+                  <option value="st">Scheduled Tribe (ST)</option>
+                  <option value="obc">Other Backward Class (OBC)</option>
+                </select>
+                <p class="error" id="err-category" hidden>Please select an option.</p>
+              </div>
+              <div class="field">
+                <label for="minority">Minority community</label>
+                <select id="minority" name="minority">
+                  <option value="none">Not applicable</option>
+                  <option value="muslim">Muslim</option>
+                  <option value="christian">Christian</option>
+                  <option value="sikh">Sikh</option>
+                  <option value="buddhist">Buddhist</option>
+                  <option value="parsi">Parsi (Zoroastrian)</option>
+                  <option value="jain">Jain</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="income">Annual family income <span class="req">*</span></label>
+                <select id="income" name="income" required>
+                  <option value="">Select…</option>
+                  <option value="upto3">Up to ₹3 lakh</option>
+                  <option value="3to6">₹3 – 6 lakh</option>
+                  <option value="6to8">₹6 – 8 lakh</option>
+                  <option value="above8">Above ₹8 lakh</option>
+                </select>
+                <p class="error" id="err-income" hidden>Please select an option.</p>
+              </div>
+            </div>
+            <div class="check-grid">
+              <label class="check-card"><input type="checkbox" name="disability" value="1"><span><strong>Person with disability</strong><small>40% or more benchmark disability</small></span></label>
+              <label class="check-card"><input type="checkbox" name="region" value="1"><span><strong>Special region</strong><small>North-East, hill or border area, or aspirational district</small></span></label>
+            </div>
+          </fieldset>
+
+          <fieldset class="form-section">
+            <legend><span class="legend-no">2</span> Your business</legend>
+            <div class="grid">
+              <div class="field">
+                <label for="stage">Business stage <span class="req">*</span></label>
+                <select id="stage" name="stage" required>
+                  <option value="">Select…</option>
+                  <option value="idea">Planning to start a new business</option>
+                  <option value="running">I already run a business</option>
+                </select>
+                <p class="error" id="err-stage" hidden>Please select an option.</p>
+              </div>
+              <div class="field">
+                <label for="sector">Sector <span class="req">*</span></label>
+                <select id="sector" name="sector" required>
+                  <option value="">Select…</option>
+                  <option value="manufacturing">Manufacturing / production unit</option>
+                  <option value="services">Services (salon, repair, tailoring, catering…)</option>
+                  <option value="trading">Retail / trading / shop</option>
+                  <option value="food">Food processing (snacks, flour, pickles, dairy products…)</option>
+                  <option value="agri">Agri-allied (dairy, poultry, fisheries, agro-processing)</option>
+                  <option value="artisan">Traditional artisan / craftsperson</option>
+                  <option value="vending">Street vending / hawking</option>
+                  <option value="tech">Technology / innovative startup</option>
+                </select>
+                <p class="error" id="err-sector" hidden>Please select an option.</p>
+              </div>
+              <div class="field">
+                <span class="label" id="areaLabel">Business location <span class="req">*</span></span>
+                <div class="segmented" role="radiogroup" aria-labelledby="areaLabel">
+                  <label><input type="radio" name="area" value="rural"><span>Rural</span></label>
+                  <label><input type="radio" name="area" value="urban"><span>Urban</span></label>
+                </div>
+                <p class="error" id="err-area" hidden>Please choose rural or urban.</p>
+              </div>
+              <div class="field">
+                <label for="udyam">Udyam Registration</label>
+                <select id="udyam" name="udyam">
+                  <option value="no">Not yet registered</option>
+                  <option value="yes">Yes, I have it</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="startup">Startup status</label>
+                <select id="startup" name="startup">
+                  <option value="none">Regular small business / not a startup</option>
+                  <option value="idea">Innovative startup – not DPIIT-recognised yet</option>
+                  <option value="dpiit_new">DPIIT-recognised, incorporated within last 2 years</option>
+                  <option value="dpiit_old">DPIIT-recognised, older than 2 years</option>
+                </select>
+              </div>
+            </div>
+          </fieldset>
+
+          <fieldset class="form-section">
+            <legend><span class="legend-no">3</span> Funding you need</legend>
+            <div class="grid">
+              <div class="field">
+                <label for="funding">Approximate project cost / loan needed <span class="req">*</span></label>
+                <select id="funding" name="funding" required>
+                  <option value="">Select…</option>
+                  <option value="0.4">Up to ₹50,000</option>
+                  <option value="3">₹50,001 – ₹5 lakh</option>
+                  <option value="7.5">₹5 – 10 lakh</option>
+                  <option value="15">₹10 – 20 lakh</option>
+                  <option value="35">₹20 – 50 lakh</option>
+                  <option value="75">₹50 lakh – 1 crore</option>
+                  <option value="250">₹1 – 5 crore</option>
+                </select>
+                <p class="error" id="err-funding" hidden>Please select an option.</p>
+              </div>
+            </div>
+          </fieldset>
+
+          <fieldset class="form-section">
+            <legend><span class="legend-no">4</span> Your history <small>(tick only what applies)</small></legend>
+            <div class="check-grid">
+              <label class="check-card"><input type="checkbox" name="prevSubsidy" value="1"><span><strong>Took a subsidy-linked loan before</strong><small>PMEGP, REGP, PMRY or another central/state subsidy</small></span></label>
+              <label class="check-card"><input type="checkbox" name="recentLoan" value="1"><span><strong>Recent government loan</strong><small>PMEGP, PM SVANidhi or Mudra loan in the last 5 years</small></span></label>
+              <label class="check-card"><input type="checkbox" name="repaidTarun" value="1"><span><strong>Repaid a Tarun Mudra loan</strong><small>Needed for Mudra loans above ₹10 lakh</small></span></label>
+              <label class="check-card"><input type="checkbox" name="govtFamily" value="1"><span><strong>Government employee in family</strong><small>Self, spouse or unmarried children</small></span></label>
+              <label class="check-card"><input type="checkbox" name="defaulter" value="1"><span><strong>Currently in default</strong><small>With any bank or financial institution</small></span></label>
+            </div>
+          </fieldset>
+
+          <div class="form-actions">
+            <button type="submit" class="btn btn-primary btn-lg">Match me with schemes</button>
+            <button type="reset" class="btn btn-ghost btn-lg" id="resetBtn">Clear form</button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- RESULTS -->
+    <section id="results" class="section results" hidden>
+      <div class="container">
+        <div class="results-head">
+          <div>
+            <h2 class="section-title" id="resultsTitle" tabindex="-1">Your matches</h2>
+            <p class="section-sub" id="resultsSub"></p>
+            <div class="profile-chips" id="profileChips" aria-label="Your profile"></div>
+          </div>
+          <div class="results-tools">
+            <label class="sort-label" for="sortSelect">Sort by</label>
+            <select id="sortSelect">
+              <option value="best">Best match</option>
+              <option value="name">Name (A–Z)</option>
+            </select>
+            <button type="button" class="btn btn-ghost" id="printBtn">Print / Save PDF</button>
+          </div>
+        </div>
+
+        <div class="filters" id="filters" role="toolbar" aria-label="Filter schemes by type"></div>
+        <p class="live-count" id="liveCount" aria-live="polite"></p>
+
+        <div class="cards" id="cards"></div>
+        <div class="empty" id="emptyState" hidden>
+          <h3>No schemes in this view</h3>
+          <p>Try a different filter, or review the answers above.</p>
+        </div>
+
+        <div class="panel-grid">
+          <section class="panel" id="nextSteps" aria-labelledby="nextTitle">
+            <h3 id="nextTitle">Your next steps</h3>
+            <ol id="nextList"></ol>
+          </section>
+          <section class="panel" id="docsPanel" aria-labelledby="docsTitle">
+            <h3 id="docsTitle">Document checklist</h3>
+            <ul class="doc-list" id="docList"></ul>
+          </section>
+        </div>
+
+        <details class="panel details-panel" id="noMatch">
+          <summary>Schemes that don't fit right now (<span id="noMatchCount">0</span>) &mdash; and why</summary>
+          <ul id="noMatchList"></ul>
+        </details>
+
+        <details class="panel details-panel">
+          <summary>How is my match score calculated?</summary>
+          <p>The matching engine reads each scheme's published eligibility rules &mdash; community, gender, age, business stage, sector, location, funding size and history &mdash; and applies them in two passes.</p>
+          <ol>
+            <li><strong>Eligibility gates.</strong> A hard rule that you don't meet (for example, Stand-Up India is only for greenfield projects) moves the scheme to the &ldquo;don't fit&rdquo; list with the reason.</li>
+            <li><strong>Weighted scoring.</strong> Schemes that pass get points for each criterion that specifically favours your profile, such as a priority group, the right loan range or a required registration you already hold.</li>
+            <li><strong>Almost-there flags.</strong> If a single prerequisite is missing (like Udyam registration), the scheme is shown as &ldquo;Almost there&rdquo; with the step to fix it.</li>
+          </ol>
+          <p>The score is a guide, not a guarantee. Banks and agencies make the final decision.</p>
+        </details>
+
+        <p class="disclaimer">
+          <strong>Please verify before applying.</strong> Scheme rules, limits and deadlines change. This tool is for guidance only and is not legal or financial advice. Always confirm on the official portal linked on each card.
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <footer id="sources" class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <h2>Official sources</h2>
+        <ul>
+          <li><a href="https://www.myscheme.gov.in/" target="_blank" rel="noopener">myScheme &ndash; National Platform for Government Schemes</a></li>
+          <li><a href="https://www.msme.gov.in/" target="_blank" rel="noopener">Ministry of MSME</a></li>
+          <li><a href="https://www.startupindia.gov.in/" target="_blank" rel="noopener">Startup India</a></li>
+          <li><a href="https://www.standupmitra.in/" target="_blank" rel="noopener">Stand-Up Mitra (SIDBI)</a></li>
+          <li><a href="https://www.india.gov.in/" target="_blank" rel="noopener">National Portal of India</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>About this tool</h2>
+        <p>SchemeSetu is an independent project built to make it easier for first-generation and marginalized entrepreneurs to find relevant public support. It is not affiliated with, endorsed by, or operated by the Government of India.</p>
+        <p class="small">Scheme details compiled from official and public sources in November 2026.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
